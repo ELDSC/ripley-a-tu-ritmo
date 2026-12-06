@@ -32,6 +32,9 @@ const publicFormUrl = 'https://ripley-a-tu-ritmo.vercel.app/demo-ripley/index.ht
 const inclusionPage = 'https://home.ripley.com.pe/minisitios/home/artes/pdf/Memoria-Ripley-Corp-2022.pdf#page=81';
 const currentInclusion = 'https://s201.q4cdn.com/897468021/files/doc_financials/2025/ar/Memoria-Banco-Per-2025.pdf#page=68';
 const preferredService = 'https://www.bancoripley.com.pe/pdf/sistema-atencion-preferencial.pdf';
+const sustainability = 'https://inversionistas.ripley.com/Spanish/Sostenibilidad/Estrategia-de-Sostenibilidad/default.aspx';
+const report2025 = 'https://s201.q4cdn.com/897468021/files/doc_financials/2025/q4/AR-Ripley-Corp-4T25.pdf';
+const peruEnergy = 'https://es.linkedin.com/posts/ripley-peru_d%C3%ADa-del-medio-ambiente-activity-7468763576543997952-eNV4';
 const law = 'https://leyes.congreso.gob.pe/DetLeyNume_1p.aspx?xNorma=6&xNumero=29733&xTipoNorma=0';
 const regulations = 'https://busquedas.elperuano.pe/dispositivo/SE/2349653-1';
 const wcag = 'https://www.w3.org/TR/WCAG22/';
@@ -162,6 +165,15 @@ const scenes = [
       <figure><img src="assets/inclusion-ripley.webp" alt="Dos escenas ilustrativas: capacitación entre colegas en tienda y atención de una persona mayor en una agencia"><figcaption>Escenas ilustrativas generadas para esta presentación.</figcaption></figure>
       ${row([['Inclusión laboral: Ripley Premium','El programa promueve la inserción laboral de personas con discapacidad. Ripley reportó subtítulos, locuciones adaptadas y lengua de señas peruana en reclutamiento y capacitación. ' + link(currentInclusion,'Memoria 2025') + ' · ' + link(inclusionPage,'Memoria 2022')],['Atención preferente','La directiva contempla señalización, orientación y capacitación para atender a personas con discapacidad, personas mayores y otros grupos con prioridad. ' + link(preferredService,'Directiva oficial')],['Cómo lo aplica el orientador','Acceso por URL además del QR, navegación por teclado, foco visible y ayuda a pedido.']], 'rows')}
       </div>`,
+  },
+  {
+    id: 'sostenibilidad', section: 'Modelo de negocio', title: 'Sostenibilidad en Ripley', tone: 'paper',
+    lead: 'En 2025, Ripley Corp. actualizó su Estrategia de Creación de Valor Sostenible.',
+    body: `<div class="evidence sustainability-evidence">
+      <article><h3>Eficiencia energética</h3><p>Ripley Perú reportó una reducción del 13 % en su consumo de energía en 2025 frente a 2024.</p><p>${link(peruEnergy,'Reporte de Ripley Perú')}</p></article>
+      <article><h3>Atención inclusiva</h3><p>Ripley Corp. lanzó un manual de atención inclusiva y preferencial para tiendas y centros de servicio en Chile y Perú en 2025.</p><p>${link(report2025 + '#page=12','Resultados 2025, p. 12')}</p></article>
+      <article><h3>Abastecimiento responsable</h3><p>Ripley Corp. reportó auditorías de sostenibilidad a los proveedores activos de marca propia gestionados por su oficina de Hong Kong.</p><p>${link(report2025 + '#page=13','Resultados 2025, p. 13')}</p></article></div>
+      <p class="source-note">${link(sustainability,'Estrategia de Sostenibilidad de Ripley Corp.')}</p>`,
   },
   {
     id: 'canvas', section: 'Modelo de negocio', title: 'Business Model Canvas', tone: 'paper',

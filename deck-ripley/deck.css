@@ -91,6 +91,8 @@ blockquote cite { display: block; font: normal 17px var(--body); margin-top: 22p
 .rows > article { border-top: 1px solid var(--line); padding: 15px 0 18px; }
 .evidence { display: grid; grid-template-columns: repeat(3, 1fr); gap: 37px; margin-top: 25px; }
 .evidence article { border-top: 1px solid var(--line); padding-top: 20px; }
+.sustainability-evidence article p + p { margin-top: 15px; }
+.sustainability-evidence a { font-size: 17px; font-weight: 600; }
 .evidence strong { display: block; color: var(--lilac); font: 700 110px/.95 var(--display); letter-spacing: -.065em; margin: 13px 0 24px; }
 .evidence strong span { font-size: .48em; letter-spacing: -.025em; }
 .empathy { display: grid; grid-template-columns: repeat(3,1fr); gap: 27px 40px; }
