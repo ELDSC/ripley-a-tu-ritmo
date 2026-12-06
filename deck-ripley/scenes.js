@@ -28,6 +28,7 @@ const cards = (items, className = 'sequence') => `<ol class="${className}">${ite
 const link = (url, label) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}&nbsp;↗</a>`;
 const productPage = 'https://www.bancoripley.com.pe/tarjetas/tarjetas.html';
 const bankPage = 'https://tarjetas.bancoripley.com.pe/';
+const publicFormUrl = 'https://ripley-a-tu-ritmo.vercel.app/demo-ripley/index.html';
 const inclusionPage = 'https://home.ripley.com.pe/minisitios/home/artes/pdf/Memoria-Ripley-Corp-2022.pdf#page=81';
 const currentInclusion = 'https://s201.q4cdn.com/897468021/files/doc_financials/2025/ar/Memoria-Banco-Per-2025.pdf#page=68';
 const preferredService = 'https://www.bancoripley.com.pe/pdf/sistema-atencion-preferencial.pdf';
@@ -204,6 +205,12 @@ const scenes = [
       <li>Ripley. ${link('https://home.ripley.cl/minisitios/manual-web/resources.html','Recursos de identidad visual')}.</li></ul></section></div>`,
   }
 ];
+
+if (publicFormUrl) scenes.push({
+  id: 'prueba', section: 'Cierre', title: 'Prueba el orientador en tu celular', tone: 'ink',
+  lead: 'Escanea el QR con tu cámara para abrir el formulario.',
+  body: `<div class="share-form"><img src="assets/qr-orientador.svg" width="320" height="320" alt="Código QR para abrir el orientador de tarjetas"><a href="${publicFormUrl}" target="_blank" rel="noopener noreferrer">Abrir el orientador ↗</a></div>`,
+});
 
 
 

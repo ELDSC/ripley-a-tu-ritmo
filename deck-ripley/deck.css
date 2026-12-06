@@ -186,6 +186,9 @@ blockquote cite { display: block; font: normal 17px var(--body); margin-top: 22p
 .closing { margin-top: 20px; max-width: 1000px; }
 .closing h3 { font-size: 112px; line-height: .94; }
 .closing p { font-size: 27px; color: var(--muted); margin: 23px 0 34px; }
+.share-form { display: grid; justify-items: center; gap: 16px; margin-top: 10px; }
+.share-form img { display: block; width: min(100%, 320px); height: auto; background: #fff; border-radius: 10px; }
+.share-form a { color: var(--lilac); font-size: 21px; }
 .team-list { margin: 0; padding: 10px 26px 10px 55px; background: #eaddf0; }
 .team-list li { font: 700 24px var(--display); margin: 19px 0; }
 .alignment { display: grid; grid-template-columns: repeat(2,1fr); gap: 22px 60px; }
