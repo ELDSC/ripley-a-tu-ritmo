@@ -170,10 +170,10 @@ const scenes = [
     id: 'sostenibilidad', section: 'Modelo de negocio', title: 'Sostenibilidad en Ripley', tone: 'paper',
     lead: 'En 2025, Ripley Corp. actualizó su Estrategia de Creación de Valor Sostenible.',
     body: `<div class="evidence sustainability-evidence">
-      <article><h3>Eficiencia energética</h3><p>Ripley Perú reportó una reducción del 13 % en su consumo de energía en 2025 frente a 2024.</p><p>${link(peruEnergy,'Reporte de Ripley Perú')}</p></article>
-      <article><h3>Atención inclusiva</h3><p>Ripley Corp. lanzó un manual de atención inclusiva y preferencial para tiendas y centros de servicio en Chile y Perú en 2025.</p><p>${link(report2025 + '#page=12','Resultados 2025, p. 12')}</p></article>
-      <article><h3>Abastecimiento responsable</h3><p>Ripley Corp. reportó auditorías de sostenibilidad a los proveedores activos de marca propia gestionados por su oficina de Hong Kong.</p><p>${link(report2025 + '#page=13','Resultados 2025, p. 13')}</p></article></div>
-      <p class="source-note">${link(sustainability,'Estrategia de Sostenibilidad de Ripley Corp.')}</p>`,
+      <article><img src="assets/sostenibilidad-energia.webp" alt="Un técnico revisa el consumo de energía en una tienda con iluminación LED"><h3>Eficiencia energética</h3><p>Ripley Perú reportó una reducción del 13 % en su consumo de energía en 2025 frente a 2024.</p><p>${link(peruEnergy,'Reporte de Ripley Perú')}</p></article>
+      <article><img src="assets/sostenibilidad-atencion.webp" alt="Una asesora atiende a una persona usuaria de silla de ruedas en un mostrador accesible"><h3>Atención inclusiva</h3><p>Ripley Corp. lanzó un manual de atención inclusiva y preferencial para tiendas y centros de servicio en Chile y Perú en 2025.</p><p>${link(report2025 + '#page=12','Resultados 2025, p. 12')}</p></article>
+      <article><img src="assets/sostenibilidad-proveedores.webp" alt="Un equipo revisa prendas y documentación en un taller textil"><h3>Abastecimiento responsable</h3><p>Ripley Corp. reportó auditorías de sostenibilidad a los proveedores activos de marca propia gestionados por su oficina de Hong Kong.</p><p>${link(report2025 + '#page=13','Resultados 2025, p. 13')}</p></article></div>
+      <p class="source-note">Imágenes ilustrativas generadas para esta presentación. ${link(sustainability,'Estrategia de Sostenibilidad de Ripley Corp.')}</p>`,
   },
   {
     id: 'canvas', section: 'Modelo de negocio', title: 'Business Model Canvas', tone: 'paper',
