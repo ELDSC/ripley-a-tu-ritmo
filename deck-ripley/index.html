@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#130f19">
+  <title>Ripley a tu ritmo · Josué Sarango</title>
+  <link rel="stylesheet" href="deck.css">
+  <script src="scenes.js" defer></script>
+  <script src="deck.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#portada" class="deck-brand" aria-label="Ripley a tu ritmo, portada"><span class="ripley-mark" aria-hidden="true"></span><span>Diseño de Productos y Servicios</span></a>
+    <div class="toolbar">
+      <button id="menu-button" type="button" aria-haspopup="dialog">Índice</button>
+      <button id="fullscreen" type="button" aria-label="Pantalla completa" title="Pantalla completa (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+    </div>
+  </header>
+  <main class="viewport" id="viewport" aria-label="Presentación">
+    <div class="frame"><div class="stage" id="stage"></div></div>
+  </main>
+  <footer class="controls" aria-label="Navegación de diapositivas">
+    <span class="keys" aria-hidden="true">Usa ← y → para navegar</span>
+    <span class="location" id="location" aria-live="polite"></span>
+    <div class="step-controls">
+      <button id="previous" type="button" aria-label="Diapositiva anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+      <button id="next" type="button" aria-label="Siguiente diapositiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="deck-progress" aria-hidden="true"><span id="progress"></span></div>
+  </footer>
+  <dialog id="overview" aria-labelledby="overview-title">
+    <div class="dialog-head"><h2 id="overview-title">Índice</h2><form method="dialog"><button>Cerrar</button></form></div>
+    <nav id="outline" aria-label="Diapositivas"></nav>
+  </dialog>
+  <dialog id="app-dialog" class="app-dialog" aria-labelledby="app-dialog-title">
+    <div class="dialog-head"><h2 id="app-dialog-title">Orientador de tarjetas</h2><form method="dialog"><button>Cerrar orientador</button></form></div>
+    <div id="app-host"></div>
+  </dialog>
+  <noscript>Activa JavaScript en el navegador para abrir la presentación.</noscript>
+</body>
+</html>
+
+
+

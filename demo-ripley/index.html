@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#130f19">
+  <meta name="description" content="Compara dos tarjetas Ripley con una guía de 15 preguntas de preferencias y decide si quieres continuar con Banco Ripley.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Ripley A tu ritmo · Guía de tarjetas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html" data-action="home" aria-label="Ripley A tu ritmo, inicio">
+        <img class="wordmark" src="ripley-mask.png" alt="" width="751" height="106">
+        <span class="brand-label">A tu ritmo</span>
+      </a>
+      <button class="header-help" type="button" data-action="help" aria-haspopup="dialog">Ayuda<span aria-hidden="true">?</span></button>
+    </div>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <div id="view"></div>
+    <noscript>
+      <div class="noscript">
+        <h1>Explora las tarjetas Ripley</h1>
+        <p>Activa JavaScript para usar la guía en este navegador o consulta directamente el <a href="https://www.bancoripley.com.pe/tarjetas/tarjetas.html" rel="noreferrer">comparador oficial de Banco Ripley</a>.</p>
+      </div>
+    </noscript>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Proyecto académico de Josué Sarango</span>
+      <button type="button" class="inline-button" data-action="privacy" aria-haspopup="dialog">Privacidad</button>
+    </div>
+  </footer>
+
+  <dialog id="info" aria-labelledby="info-title">
+    <div class="dialog-body">
+      <h2 id="info-title"></h2>
+      <div id="info-content"></div>
+      <button class="button primary" type="button" data-action="close-info">Cerrar</button>
+    </div>
+  </dialog>
+</body>
+</html>
+
+
+
