@@ -8,9 +8,15 @@ const iconPaths = {
   box: '<path d="m3 7 9-4 9 4v10l-9 4-9-4zm0 0 9 4 9-4m-9 4v10"/>',
   check: '<path d="m5 12 5 5L20 7"/>',
   eye: '<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/>',
-  speech: '<path d="M21 5H3v12h5v4l5-4h8Z"/><path d="M7 9h10M7 13h7"/>'
+  speech: '<path d="M21 5H3v12h5v4l5-4h8Z"/><path d="M7 9h10M7 13h7"/>',
+  star: '<path d="m12 3.8 2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5 2.7.9-5.6-4-4 5.6-.8Z"/>',
+  truck: '<path d="M3 6.5h11v10H3zM14 10h3.8l3.2 3.5v3H14"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',
+  calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+  sparkle: '<path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z"/>',
+  scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3M4 12h16"/>',
+  phone: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>'
 };
-const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${iconPaths[name]}</svg>`;
+const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${iconPaths[name].replace(/<(path|circle|rect)/g, '<$1 pathLength="1"')}</svg>`;
 const illustratedPanels = {
   person: '<path d="M8 52h144M13 14h37v31H13zm0 10h37m-30 0v21m36 0h23m-23 0V25h23v20"/><circle cx="111" cy="14" r="7"/><path d="M97 39v-6a14 14 0 0 1 28 0v6m-22 13V37m16 15V37m14-5h11l4 15h-18z"/>',
   qr: '<path d="M21 52h122m-68 0h30m-15 0V37m-17 0V7h34v30zM80 14h7v7h-7zm14 0h7v7h-7zm-14 11h7v7h-7zm14 0h7v7h-7zM23 22h28v23H23zm0 0v-7h28v7m65 4h23v19h-23z"/>',
@@ -19,7 +25,9 @@ const illustratedPanels = {
   speech: '<circle cx="43" cy="28" r="7"/><circle cx="117" cy="28" r="7"/><path d="M29 54v-5a14 14 0 0 1 28 0v5m46 0v-5a14 14 0 0 1 28 0v5M62 5h37v19H80l-9 7v-7h-9zM70 13h21"/>',
   route: '<path d="M43 46h29c13 0 9-29 23-29h13m-36 29c13 0 9 0 23 0h13m-66-2-9-5v10l9-5"/><rect x="111" y="7" width="29" height="20" rx="3"/><rect x="111" y="36" width="29" height="20" rx="3"/><path d="m118 17 4 4 8-8m-9 33h10"/><circle cx="27" cy="44" r="6"/>'
 };
-const panelArt = (name) => `<svg viewBox="0 0 160 60" aria-hidden="true">${illustratedPanels[name]}</svg>`;
+const panelArt = (name) => `<svg viewBox="0 0 160 60" aria-hidden="true">${illustratedPanels[name].replace(/<(path|circle|rect)/g, '<$1 pathLength="1"')}</svg>`;
+const deckCard = (kind, label) => `<div class="deck-card deck-card--${kind}"><span class="ripley-mark"></span><i class="chip"></i><span class="card-caption">${label}</span><span class="card-rings"></span><span class="card-shine"></span></div>`;
+const badge = (glyph, label, extra) => `<span class="float-badge ${extra}">${icon(glyph)}${label}</span>`;
 const article = (title, body, className = '') => `<article class="${className}"><h3>${title}</h3><p>${body}</p></article>`;
 const empathySection = (title, notes, area = '') => `<article class="${area}"><h3>${title}</h3><ul>${notes.map(note => `<li>${note}</li>`).join('')}</ul></article>`;
 const row = (items, className = 'columns') => `<div class="${className}">${items.map(([title, body]) => article(title, body)).join('')}</div>`;
@@ -64,7 +72,8 @@ const scenes = [
       <h1 tabindex="-1">Ripley<br><em>a tu ritmo</em></h1><p class="lead">Una forma voluntaria y privada de elegir una tarjeta de crédito en tienda.</p>
       <button class="action" data-goto="problema">Empezar presentación <span aria-hidden="true">→</span></button></div>
       <div class="hero-art" aria-hidden="true"><div class="art-ring"></div><div class="art-ring secondary-ring"></div>
-      <div class="credit-card card-shadow"></div><div class="credit-card card-front"><span class="ripley-mark"></span><i class="chip"></i><span class="card-caption">ORIENTACIÓN DE TARJETAS</span><span class="card-rings"></span></div></div>
+      ${deckCard('basic', 'MASTERCARD BASIC')}${deckCard('mastercard', 'MASTERCARD')}${deckCard('premium', 'PREMIUM')}
+      ${badge('star', 'Puntos Go', 'b1')}${badge('truck', 'Despacho', 'b2')}${badge('calendar', 'Cuotas', 'b3')}</div>
       <div class="hero-foot"><span>Proyecto académico · Perú</span></div></div>`,
   },
   {
@@ -146,9 +155,9 @@ const scenes = [
     body: wireScreens([['inicio','Inicio'],['primera','Primera pregunta'],['cierre','Cierre del cuestionario'],['resultado','Recomendación']]),
   },
   {
-    id: 'baja-activacion', section: 'Experiencia digital', title: 'Registro, activación y beneficio', tone: 'paper',
-    lead: 'El recorrido continúa en la misma aplicación desde el formulario hasta el código de barras.',
-    body: wireScreens([['solicitud','Registro'],['activacion','Código de activación'],['cupon','Confirmación y cupón']]),
+    id: 'baja-activacion', section: 'Experiencia digital', title: 'Activación y calificación', tone: 'paper',
+    lead: 'Después de la recomendación, el recorrido sigue en la misma aplicación: registro, código, cupón y calificación con estrellas.',
+    body: wireScreens([['solicitud','Registro'],['activacion','Código de activación'],['cupon','Confirmación y cupón'],['calificacion','Calificación']]),
   },
   {
     id: 'alta', section: 'Experiencia digital', title: 'El orientador en funcionamiento', tone: 'ink',
@@ -192,13 +201,22 @@ const scenes = [
   },
   {
     id: 'cierre', section: 'Cierre', title: 'Elegir la tarjeta empieza por comparar', tone: 'ink',
-    body: `<div class="closing"><h3>La persona elige<br><em>cuándo seguir.</em></h3><p>Desde las preguntas hasta el cupón, cada paso se completa dentro del orientador.</p>
+    body: `<div class="confetti" aria-hidden="true">${'<i></i>'.repeat(24)}</div><div class="closing"><h3>La persona elige<br><em>cuándo seguir.</em></h3><p>Desde las preguntas hasta la calificación, cada paso se completa dentro del orientador.</p>
       <div class="demo-actions"><button class="action" data-demo>Probar el orientador ↗</button><button class="text-action" data-goto="fuentes">Ver bibliografía ↗</button></div></div>`,
   },
   {
     id: 'prueba', section: 'Cierre', title: 'Prueba el orientador en tu celular', tone: 'ink',
-    lead: 'Escanea el QR con tu cámara para abrir el formulario.',
-    body: `<div class="share-form"><img src="assets/qr-orientador.svg" width="320" height="320" alt="Código QR para abrir el orientador de tarjetas"><a href="${publicFormUrl}" target="_blank" rel="noopener noreferrer">Abrir el orientador ↗</a></div>`,
+    lead: 'Escanea el QR con la cámara: en tres minutos tendrás tu tarjeta recomendada.',
+    body: `<div class="try-layout">
+      <div class="qr-stage"><div class="qr-frame"><img src="assets/qr-orientador.svg" width="320" height="320" alt="Código QR para abrir el orientador de tarjetas"><span class="scan-line" aria-hidden="true"></span><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
+        <a href="${publicFormUrl}" target="_blank" rel="noopener noreferrer">ripley-a-tu-ritmo.vercel.app ↗</a></div>
+      <ol class="try-steps">
+        <li>${icon('scan')}<div><h3>Escanea</h3><p>Apunta la cámara al código o escribe la URL.</p></div></li>
+        <li>${icon('form')}<div><h3>Responde</h3><p>15 preguntas que suman puntos a cada tarjeta.</p></div></li>
+        <li>${icon('cards')}<div><h3>Recibe y activa</h3><p>Tu tarjeta recomendada, su afinidad y la activación.</p></div></li>
+      </ol>
+      <div class="try-phone" aria-hidden="true"><img src="assets/orientador.webp" alt=""></div>
+    </div>`,
   },
   {
     id: 'benchmarking', section: 'Anexo', title: 'Referentes y elección del concepto', tone: 'paper',

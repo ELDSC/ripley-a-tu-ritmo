@@ -1,3 +1,4 @@
+@font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
   color-scheme: dark;
   --ink: #130f19;
@@ -8,8 +9,8 @@
   --paper: #f8f4f8;
   --stroke: #d8c8dd;
   --white: #fffaff;
-  --display: "Bahnschrift", "Franklin Gothic Medium", "Segoe UI", sans-serif;
-  --body: "Segoe UI", "Trebuchet MS", sans-serif;
+  --display: "Montserrat", "Segoe UI", sans-serif;
+  --body: "Montserrat", "Segoe UI", sans-serif;
   --ease: cubic-bezier(.7,0,.3,1);
 }
 
@@ -213,14 +214,6 @@ blockquote cite { display: block; font: normal 17px var(--body); margin-top: 22p
 .bibliography li { padding-left: 3px; margin: 10px 0; }
 .bibliography a { font-weight: 600; text-decoration-color: #b283c4; }
 
-.scene.enter .scene-head, .scene.enter .hero-copy, .scene.enter .scene-body { animation: rise .8s cubic-bezier(.18,.73,.24,1) both; }
-.scene.enter .scene-body { animation-delay: .12s; }
-.scene.enter .card-front { animation: reveal-card .95s cubic-bezier(.22,.72,.23,1) both; }
-.scene.enter .sequence li, .scene.enter .evidence article, .scene.enter .empathy article, .scene.enter .wireframes figure, .scene.enter .business-canvas article { animation: rise .66s cubic-bezier(.18,.73,.24,1) both; }
-.scene.enter :is(.sequence li, .evidence article, .empathy article, .wireframes figure, .business-canvas article):nth-child(2n) { animation-delay: .06s; }
-.scene.enter :is(.sequence li, .evidence article, .empathy article, .wireframes figure, .business-canvas article):nth-child(3n) { animation-delay: .12s; }
-@keyframes rise { from { opacity: 0; transform: translateY(23px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes reveal-card { from { opacity: 0; transform: translate(32px, 32px) rotate(-20deg); } to { opacity: 1; transform: rotate(-12deg); } }
 .curtain { position: fixed; display: grid; place-items: center; z-index: 100; inset: 0; pointer-events: none; background: #140c1a; color: #e8bcf7; }
 .curtain.lavender { background: #dcafea; color: #170d1c; }
 .curtain .ripley-mark { width: clamp(130px,20vw,285px); height: 120px; filter: brightness(.81) sepia(1) hue-rotate(220deg) saturate(2.1) brightness(1.15); }
