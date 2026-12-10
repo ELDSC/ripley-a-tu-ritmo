@@ -1,0 +1,167 @@
+{
+  "version": "2026-12-10",
+  "tarjetas": ["basic", "mastercard", "premium"],
+  "umbrales": {
+    "alta": { "respondidas": 10, "afinidad": 60, "ventaja": 12 },
+    "media": { "respondidas": 8, "afinidad": 50, "ventaja": 6 }
+  },
+  "desempate": ["q2", "q12"],
+  "preguntas": [
+    {
+      "id": "q1", "bloque": "Tu objetivo",
+      "titulo": "¿Para qué quieres la tarjeta principalmente?",
+      "descripcion": "Elige el uso que más se parece a tu plan.",
+      "opciones": [
+        { "id": "compra-grande", "texto": "Una compra grande que ya tengo prevista", "detalle": "Por ejemplo, un televisor o un refrigerador.", "puntos": [0, 4, 10], "motivo": "Tienes prevista una compra grande" },
+        { "id": "diario", "texto": "Gastos del día a día", "detalle": "Supermercado, farmacia o salidas.", "puntos": [4, 10, 3], "motivo": "La usarías en tus gastos del día a día" },
+        { "id": "ripley", "texto": "Compras en Ripley", "detalle": "En tienda, ripley.com o la app.", "puntos": [0, 8, 9], "motivo": "Comprarías sobre todo en Ripley" },
+        { "id": "respaldo", "texto": "Tener una tarjeta de respaldo", "detalle": "La usaría poco, para emergencias.", "puntos": [10, 2, 0], "motivo": "Buscas una tarjeta de respaldo con poco uso" }
+      ]
+    },
+    {
+      "id": "q2", "bloque": "Tu objetivo",
+      "titulo": "¿Qué es lo más importante para ti al elegirla?",
+      "descripcion": "Quédate con lo que más pesa en tu decisión.",
+      "opciones": [
+        { "id": "sin-membresia", "texto": "No pagar membresía", "detalle": "Sin cobros fijos ni condiciones.", "puntos": [15, 2, 2], "motivo": "Lo más importante para ti es no pagar membresía" },
+        { "id": "puntos", "texto": "Acumular Ripley Puntos Go", "detalle": "Sumar puntos con cada compra.", "puntos": [0, 15, 9], "motivo": "Quieres acumular Ripley Puntos Go" },
+        { "id": "cuotas-sin-intereses", "texto": "Cuotas sin intereses", "detalle": "Dividir una compra sin pagar más.", "puntos": [0, 2, 15], "motivo": "Priorizas las cuotas sin intereses" },
+        { "id": "despacho", "texto": "Despacho gratis en ripley.com", "detalle": "Recibir tus compras en casa.", "puntos": [0, 2, 15], "motivo": "Valoras el despacho gratis en ripley.com" }
+      ]
+    },
+    {
+      "id": "q3", "bloque": "Tu uso",
+      "titulo": "¿Cuánto calculas gastar al mes con ella?",
+      "descripcion": "Un rango aproximado basta. No guardamos montos.",
+      "opciones": [
+        { "id": "bajo", "texto": "Menos de S/ 300", "detalle": "", "puntos": [10, 3, 0], "motivo": "Prevés un gasto mensual bajo" },
+        { "id": "medio", "texto": "Entre S/ 300 y S/ 1 000", "detalle": "", "puntos": [4, 10, 4], "motivo": "Prevés un gasto mensual moderado" },
+        { "id": "alto", "texto": "Más de S/ 1 000", "detalle": "", "puntos": [0, 6, 10], "motivo": "Prevés un gasto mensual alto" }
+      ]
+    },
+    {
+      "id": "q4", "bloque": "Tu uso",
+      "titulo": "¿Con qué frecuencia la usarías?",
+      "descripcion": "Piensa en un mes normal.",
+      "opciones": [
+        { "id": "puntual", "texto": "Para una compra puntual u ocasional", "detalle": "", "puntos": [10, 3, 3], "motivo": "La usarías de forma ocasional" },
+        { "id": "mensual", "texto": "Varias veces al mes", "detalle": "", "puntos": [2, 10, 5], "motivo": "La usarías varias veces al mes" },
+        { "id": "semanal", "texto": "Varias veces por semana", "detalle": "", "puntos": [0, 9, 9], "motivo": "La usarías varias veces por semana" }
+      ]
+    },
+    {
+      "id": "q5", "bloque": "Tu uso",
+      "titulo": "¿Dónde comprarías más?",
+      "descripcion": "Elige el lugar que usarías con más frecuencia.",
+      "opciones": [
+        { "id": "ripley", "texto": "En tiendas Ripley, ripley.com o la app", "detalle": "", "puntos": [0, 6, 10], "motivo": "Comprarías principalmente en Ripley" },
+        { "id": "otros", "texto": "En otros comercios", "detalle": "", "puntos": [5, 10, 2], "motivo": "Comprarías sobre todo en otros comercios" },
+        { "id": "ambos", "texto": "En ambos por igual", "detalle": "", "puntos": [2, 8, 8], "motivo": "Comprarías tanto en Ripley como en otros comercios" }
+      ]
+    },
+    {
+      "id": "q6", "bloque": "Tu uso",
+      "titulo": "¿Compras en ripley.com o en la app de Ripley?",
+      "descripcion": "Las compras en línea pueden incluir despacho.",
+      "opciones": [
+        { "id": "seguido", "texto": "Sí, seguido", "detalle": "", "puntos": [0, 2, 5], "motivo": "Compras seguido en ripley.com o la app" },
+        { "id": "a-veces", "texto": "A veces", "detalle": "", "puntos": [2, 3, 2], "motivo": "Compras a veces en ripley.com o la app" },
+        { "id": "casi-nunca", "texto": "Casi nunca", "detalle": "", "puntos": [5, 3, 0], "motivo": "Casi no compras en línea en Ripley" }
+      ]
+    },
+    {
+      "id": "q7", "bloque": "Tus pagos",
+      "titulo": "¿Cómo prefieres pagar tus compras?",
+      "descripcion": "Revisa siempre la TCEA antes de usar cuotas.",
+      "opciones": [
+        { "id": "total", "texto": "Pagar el total cada mes", "detalle": "Sin dejar saldo pendiente.", "puntos": [5, 10, 4], "motivo": "Prefieres pagar el total cada mes" },
+        { "id": "cuotas", "texto": "Usar cuotas en algunas compras", "detalle": "Dividir las compras más grandes.", "puntos": [2, 5, 10], "motivo": "Usarías cuotas en algunas compras" }
+      ]
+    },
+    {
+      "id": "q8", "bloque": "Tus pagos",
+      "titulo": "¿Te interesa pagar una compra en cuotas sin intereses?",
+      "descripcion": "Aplica según las condiciones de cada tarjeta.",
+      "opciones": [
+        { "id": "si", "texto": "Sí, para una compra grande", "detalle": "", "puntos": [0, 2, 10], "motivo": "Te interesan las cuotas sin intereses para una compra grande" },
+        { "id": "quiza", "texto": "Quizá más adelante", "detalle": "", "puntos": [4, 5, 4], "motivo": "Podrías usar cuotas más adelante" },
+        { "id": "no", "texto": "Prefiero no usar cuotas", "detalle": "", "puntos": [8, 6, 0], "motivo": "Prefieres no usar cuotas" }
+      ]
+    },
+    {
+      "id": "q9", "bloque": "Tus beneficios",
+      "titulo": "¿En qué categorías la usarías más?",
+      "descripcion": "Puedes elegir hasta dos.",
+      "maximo": 2,
+      "opciones": [
+        { "id": "tecnologia", "texto": "Tecnología y electro", "detalle": "", "puntos": [0, 3, 10], "motivo": "La usarías en tecnología y electro" },
+        { "id": "hogar", "texto": "Hogar", "detalle": "", "puntos": [2, 5, 8], "motivo": "La usarías en compras para el hogar" },
+        { "id": "moda", "texto": "Moda", "detalle": "", "puntos": [0, 8, 6], "motivo": "La usarías en moda" },
+        { "id": "supermercado", "texto": "Supermercado", "detalle": "", "puntos": [5, 9, 2], "motivo": "La usarías en el supermercado" },
+        { "id": "restaurantes", "texto": "Restaurantes y salidas", "detalle": "", "puntos": [3, 9, 3], "motivo": "La usarías en restaurantes y salidas" },
+        { "id": "farmacia", "texto": "Farmacia y salud", "detalle": "", "puntos": [6, 8, 1], "motivo": "La usarías en farmacia y salud" }
+      ]
+    },
+    {
+      "id": "q10", "bloque": "Tus beneficios",
+      "titulo": "¿Qué beneficio aprovecharías más?",
+      "descripcion": "Elige el que de verdad usarías.",
+      "opciones": [
+        { "id": "promociones", "texto": "Promociones y descuentos en Ripley", "detalle": "", "puntos": [0, 8, 10], "motivo": "Aprovecharías las promociones de Ripley" },
+        { "id": "puntos", "texto": "Puntos canjeables", "detalle": "", "puntos": [0, 10, 6], "motivo": "Aprovecharías los puntos canjeables" },
+        { "id": "despacho", "texto": "Despacho gratis", "detalle": "", "puntos": [0, 0, 10], "motivo": "Aprovecharías el despacho gratis" },
+        { "id": "simple", "texto": "Ninguno, quiero algo simple", "detalle": "", "puntos": [10, 0, 0], "motivo": "Prefieres una tarjeta simple, sin beneficios que seguir" }
+      ]
+    },
+    {
+      "id": "q11", "bloque": "Tus condiciones",
+      "titulo": "¿Cómo prefieres solicitarla?",
+      "descripcion": "Cada tarjeta tiene su canal oficial.",
+      "opciones": [
+        { "id": "en-linea", "texto": "Desde el celular o la computadora", "detalle": "", "puntos": [0, 9, 9], "motivo": "Prefieres solicitarla en línea" },
+        { "id": "agencia", "texto": "En una agencia, con un asesor", "detalle": "", "puntos": [10, 4, 4], "motivo": "Prefieres solicitarla en una agencia" },
+        { "id": "solo-en-linea", "texto": "Solo en línea, nunca en agencia", "detalle": "Descarta las tarjetas que solo se piden en agencia.", "puntos": [0, 10, 8], "excluye": ["basic"], "filtro": "Solo en línea", "motivo": "Solo la solicitarías en línea" }
+      ]
+    },
+    {
+      "id": "q12", "bloque": "Tus condiciones",
+      "titulo": "¿Qué piensas de cumplir condiciones para no pagar membresía?",
+      "descripcion": "Algunas tarjetas exoneran la membresía si cumples ciertas condiciones.",
+      "opciones": [
+        { "id": "sin-condiciones", "texto": "No quiero condiciones de ningún tipo", "detalle": "Descarta las tarjetas con membresía.", "puntos": [15, 0, 0], "excluye": ["mastercard", "premium"], "filtro": "Sin membresía ni condiciones", "motivo": "No quieres cumplir condiciones de membresía" },
+        { "id": "consumo-minimo", "texto": "Puedo cumplir un consumo mínimo", "detalle": "", "puntos": [0, 10, 6], "motivo": "Puedes cumplir un consumo mínimo para exonerar la membresía" },
+        { "id": "pagaria", "texto": "Pagaría membresía si los beneficios lo valen", "detalle": "", "puntos": [0, 4, 10], "motivo": "Pagarías membresía a cambio de más beneficios" }
+      ]
+    },
+    {
+      "id": "q13", "bloque": "Tu perfil",
+      "titulo": "¿Cuál es tu experiencia con tarjetas de crédito?",
+      "descripcion": "Nos ayuda a sugerir una opción a tu medida.",
+      "opciones": [
+        { "id": "primera", "texto": "Sería mi primera tarjeta", "detalle": "", "puntos": [10, 6, 0], "motivo": "Sería tu primera tarjeta de crédito" },
+        { "id": "una", "texto": "Tengo una y pago a tiempo", "detalle": "", "puntos": [3, 10, 5], "motivo": "Ya usas una tarjeta y pagas a tiempo" },
+        { "id": "varias", "texto": "Uso varias y conozco sus costos", "detalle": "", "puntos": [0, 6, 10], "motivo": "Usas varias tarjetas y conoces sus costos" }
+      ]
+    },
+    {
+      "id": "q14", "bloque": "Tu perfil",
+      "titulo": "¿Planeas una compra importante en los próximos tres meses?",
+      "descripcion": "No necesitas indicar el monto.",
+      "opciones": [
+        { "id": "tecnologia-hogar", "texto": "Sí, tecnología, electro u hogar", "detalle": "", "puntos": [0, 3, 10], "motivo": "Planeas una compra importante de tecnología u hogar" },
+        { "id": "otra", "texto": "Sí, de otro tipo", "detalle": "", "puntos": [3, 6, 5], "motivo": "Planeas una compra importante" },
+        { "id": "no", "texto": "No", "detalle": "", "puntos": [8, 7, 0], "motivo": "No planeas compras importantes pronto" }
+      ]
+    },
+    {
+      "id": "q15", "bloque": "Tu perfil",
+      "titulo": "¿Qué tanto revisarías promociones y canjearías puntos?",
+      "descripcion": "Los beneficios rinden más cuando los usas.",
+      "opciones": [
+        { "id": "activamente", "texto": "Activamente, cada mes", "detalle": "", "puntos": [0, 9, 9], "motivo": "Revisarías promociones y puntos cada mes" },
+        { "id": "a-veces", "texto": "De vez en cuando", "detalle": "", "puntos": [3, 8, 4], "motivo": "Revisarías promociones de vez en cuando" },
+        { "id": "no", "texto": "No me interesa", "detalle": "", "puntos": [10, 0, 0], "motivo": "No te interesa seguir promociones ni puntos" }
+      ]
+    }
+  ]
+}

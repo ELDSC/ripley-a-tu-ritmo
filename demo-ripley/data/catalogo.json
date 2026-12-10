@@ -1,0 +1,52 @@
+{
+  "version": "2026-12-10",
+  "revisado": "2026-12-10",
+  "fuente": "https://www.bancoripley.com.pe/tarjetas/tarjetas.html",
+  "enlaces": {
+    "catalogo": "https://www.bancoripley.com.pe/tarjetas/tarjetas.html",
+    "tasas": "https://www.bancoripley.com.pe/tasas-tarifas-contratos.html",
+    "requisitos": "https://www.bancoripley.com.pe/tarjetas/requisitos-de-tarjeta-mastercard.html",
+    "contacto": "https://www.bancoripley.com.pe/te-informa/index.html",
+    "atencionPreferente": "https://www.bancoripley.com.pe/pdf/sistema-atencion-preferencial.pdf",
+    "digital": "https://tarjetas.bancoripley.com.pe/consultar",
+    "agencias": "https://www.bancoripley.com.pe/pdf/red-agencias-banco-ripley.pdf"
+  },
+  "tarjetas": [
+    {
+      "id": "basic",
+      "nombre": "Ripley Mastercard Basic",
+      "etiqueta": "Mastercard Basic",
+      "resumen": "La opción simple: sin membresía y sin condiciones que cumplir.",
+      "membresia": "Sin membresía",
+      "beneficios": "Compras por internet y tarjetas adicionales",
+      "cuotas": "Compras en cuotas según la tasa vigente",
+      "canal": "Solicitud solo en agencias de Banco Ripley",
+      "enlace": "agencias",
+      "enlaceTexto": "Ver agencias oficiales"
+    },
+    {
+      "id": "mastercard",
+      "nombre": "Ripley Mastercard",
+      "etiqueta": "Mastercard",
+      "resumen": "Para el uso frecuente: acumula Ripley Puntos Go y accede a promociones.",
+      "membresia": "Membresía exonerable según condiciones",
+      "beneficios": "Ripley Puntos Go y promociones",
+      "cuotas": "Compras en cuotas según la tasa vigente",
+      "canal": "Solicitud digital",
+      "enlace": "digital",
+      "enlaceTexto": "Ir al canal oficial de solicitud"
+    },
+    {
+      "id": "premium",
+      "nombre": "Ripley Mastercard Premium",
+      "etiqueta": "Premium",
+      "resumen": "Para compras grandes en Ripley: cuotas sin intereses y despacho gratis.",
+      "membresia": "Membresía exonerable según condiciones",
+      "beneficios": "Ripley Puntos Go, despacho gratis en ripley.com y la app, y promociones",
+      "cuotas": "12 cuotas sin intereses según condiciones",
+      "canal": "Solicitud digital",
+      "enlace": "digital",
+      "enlaceTexto": "Ir al canal oficial de solicitud"
+    }
+  ]
+}

@@ -92,9 +92,9 @@ const scenes = [
     lead: 'El QR y una URL legible abren un orientador móvil. La comparación está disponible desde el inicio.',
     body: `${cards([
       ['qr','Descubrir','Señalética en un punto visible. El cliente inicia la interacción.'],
-      ['form','Orientarse','15 preguntas opcionales sobre su uso y las condiciones que prioriza.'],
-      ['cards','Comparar','Ver motivo de la sugerencia, costos, requisitos y canal de cada opción.'],
-      ['route','Continuar','Si la persona decide solicitar, completa el registro y activa con un código dentro del orientador.']
+      ['form','Orientarse','15 preguntas que suman puntos a Basic, Mastercard y Premium según su uso y sus condiciones.'],
+      ['cards','Recibir una recomendación','La tarjeta con mayor afinidad, sus motivos, costos, requisitos y canal oficial.'],
+      ['route','Activar','Solo después de la recomendación, la persona puede simular el registro y la activación con un código.']
     ], 'sequence four')}<p class="source-note">Ayuda en tienda a pedido. La evaluación crediticia corresponde a Banco Ripley.</p>`,
   },
   {
@@ -120,10 +120,10 @@ const scenes = [
     body: cards([
       ['person','Compra en tienda','Diego recorre la tienda y prefiere seguir su compra.'],
       ['qr','Descubre el acceso','Ve un cartel en caja y elige escanear o escribir la URL.'],
-      ['form','Explora a su ritmo','Puede responder preguntas cortas o ir directo a comparar.'],
+      ['form','Explora a su ritmo','Responde 15 preguntas cortas o compara las tres tarjetas directamente.'],
       ['cards','Compara condiciones','Revisa costos, requisitos y los canales de atención.'],
       ['speech','Pide ayuda si quiere','Solicita apoyo para entender una condición. Conserva el control de su pantalla.'],
-      ['route','Decide cómo seguir','Puede salir o elegir la tarjeta y completar el registro dentro del orientador.']
+      ['route','Decide cómo seguir','Recibe su tarjeta recomendada y, si quiere, simula el registro y la activación.']
     ], 'sequence six'),
   },
   {
@@ -154,7 +154,7 @@ const scenes = [
     id: 'alta', section: 'Experiencia digital', title: 'El orientador en funcionamiento', tone: 'ink',
     lead: 'Alta fidelidad con interacción real, interfaz móvil y navegación por teclado.',
     body: `<div class="demo-layout"><div>
-      ${row([['Compara desde el inicio','Puedes saltarte las preguntas y ver las opciones incluidas.'],['Revisa tu sugerencia','El resultado explica qué preferencia influyó y muestra las condiciones del producto.'],['Elige cómo continuar','Completa el registro, ingresa el código de activación y consulta el cupón dentro del orientador.']], 'rows')}
+      ${row([['Cada respuesta suma puntos','Las 15 preguntas reparten puntos entre Basic, Mastercard y Premium. El resultado muestra la afinidad y el desglose.'],['Recomendación con certeza','Destaca una tarjeta solo si supera los umbrales de afinidad y ventaja. Si no, muestra el empate técnico.'],['Activa después de recomendar','El registro, el código de activación y el cupón se abren desde el resultado.']], 'rows')}
       <div class="demo-actions"><button class="action" type="button" data-demo>Abrir orientador <span aria-hidden="true">↗</span></button><a class="text-action" href="../demo-ripley/index.html" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a></div></div>
       <div class="demo-visual"><img src="assets/orientador.webp" alt="Pantalla inicial del orientador con los accesos a preguntas y comparación"></div></div>`,
   },
@@ -183,23 +183,28 @@ const scenes = [
   },
   {
     id: 'datos', section: 'Modelo de negocio', title: 'Estructura de datos', tone: 'ink',
-    lead: 'El orientador usa preferencias de la visita. El registro se inicia cuando la persona elige una tarjeta.',
+    lead: 'El orientador usa preferencias de la visita. El registro se inicia después de la recomendación.',
     body: `${cards([
-      ['form','En el navegador','Identificadores de respuesta, paso actual y sugerencia. Se conservan en memoria mientras dura la visita.'],
+      ['form','En el navegador','Respuestas, paso actual y puntaje. El catálogo y las reglas son archivos JSON; el cálculo ocurre en la pestaña.'],
       ['lock','Antes de salir','Sin campos de identidad ni envío de respuestas. Las preferencias se usan para mostrar la sugerencia.'],
       ['route','En el registro local','El formulario valida los datos en esta pestaña y los descarta al continuar.']
     ], 'sequence three')}<p class="source-note">${link(law,'Ley N.° 29733')} · ${link(regulations,'Reglamento de protección de datos')}</p>`,
   },
   {
     id: 'cierre', section: 'Cierre', title: 'Elegir la tarjeta empieza por comparar', tone: 'ink',
-    body: `<div class="closing"><h3>La persona elige<br><em>cuándo seguir.</em></h3><p>Desde la comparación hasta el cupón, cada paso se completa dentro del orientador.</p>
+    body: `<div class="closing"><h3>La persona elige<br><em>cuándo seguir.</em></h3><p>Desde las preguntas hasta el cupón, cada paso se completa dentro del orientador.</p>
       <div class="demo-actions"><button class="action" data-demo>Probar el orientador ↗</button><button class="text-action" data-goto="fuentes">Ver bibliografía ↗</button></div></div>`,
+  },
+  {
+    id: 'prueba', section: 'Cierre', title: 'Prueba el orientador en tu celular', tone: 'ink',
+    lead: 'Escanea el QR con tu cámara para abrir el formulario.',
+    body: `<div class="share-form"><img src="assets/qr-orientador.svg" width="320" height="320" alt="Código QR para abrir el orientador de tarjetas"><a href="${publicFormUrl}" target="_blank" rel="noopener noreferrer">Abrir el orientador ↗</a></div>`,
   },
   {
     id: 'benchmarking', section: 'Anexo', title: 'Referentes y elección del concepto', tone: 'paper',
     lead: 'La solicitud digital ya existe. El proyecto interviene antes de que la persona decida solicitar.',
     body: `<div class="benchmark"><div>
-      ${row([['Banco Ripley', 'Ofrece solicitud digital para Mastercard y consulta en agencia para Basic. ' + link(productPage, 'Catálogo oficial')], ['Banco Falabella', 'Describe requisitos y un flujo de solicitud CMR en línea. ' + link(falabella, 'Requisitos y pasos')], ['Financiera oh!', 'Ofrece una entrada digital para solicitar su tarjeta. ' + link(financieraOh, 'Portal oficial')]], 'rows')}
+      ${row([['Banco Ripley', 'Ofrece solicitud digital para Mastercard y Premium, y en agencia para Basic. ' + link(productPage, 'Catálogo oficial')], ['Banco Falabella', 'Describe requisitos y un flujo de solicitud CMR en línea. ' + link(falabella, 'Requisitos y pasos')], ['Financiera oh!', 'Ofrece una entrada digital para solicitar su tarjeta. ' + link(financieraOh, 'Portal oficial')]], 'rows')}
       </div><div class="precedent"><p class="overline">Decisión de diseño</p><h3>QR voluntario con URL</h3><p>Un promotor puede ser útil cuando alguien pide asistencia. Un módulo de autoservicio requiere espacio y soporte. El cartel permite entrar desde el propio teléfono y conserva la opción de pedir ayuda.</p>
       </div></div>`,
   },
@@ -218,11 +223,6 @@ const scenes = [
   }
 ];
 
-if (publicFormUrl) scenes.push({
-  id: 'prueba', section: 'Cierre', title: 'Prueba el orientador en tu celular', tone: 'ink',
-  lead: 'Escanea el QR con tu cámara para abrir el formulario.',
-  body: `<div class="share-form"><img src="assets/qr-orientador.svg" width="320" height="320" alt="Código QR para abrir el orientador de tarjetas"><a href="${publicFormUrl}" target="_blank" rel="noopener noreferrer">Abrir el orientador ↗</a></div>`,
-});
 
 
 
