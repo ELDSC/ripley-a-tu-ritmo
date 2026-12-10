@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { recomendar, maximoDePregunta, normalizarRespuestas } from '../demo-ripley/motor.js';
+import { recomendar, maximoDePregunta, normalizarRespuestas, opcionesBloqueadas } from '../demo-ripley/motor.js';
 
 const leer = ruta => JSON.parse(readFileSync(new URL(ruta, import.meta.url), 'utf8'));
 const cuestionario = leer('../demo-ripley/data/preguntas.json');
@@ -138,4 +138,21 @@ test('distribución con 100 000 visitas al azar', () => {
     assert.ok(cantidad / total >= 0.15, `${id} gana solo ${(100 * cantidad / total).toFixed(1)} %`);
   }
   assert.ok(empates / visitas < 0.3, `empates ${(100 * empates / visitas).toFixed(1)} %`);
+});
+
+test('las opciones incompatibles se bloquean en ambos sentidos', () => {
+  assert.deepEqual([...opcionesBloqueadas(cuestionario, { q11: ['solo-en-linea'] }, 'q12').keys()], ['sin-condiciones']);
+  assert.deepEqual([...opcionesBloqueadas(cuestionario, { q12: ['sin-condiciones'] }, 'q11').keys()], ['solo-en-linea']);
+  assert.equal(opcionesBloqueadas(cuestionario, { q11: ['en-linea'] }, 'q12').size, 0);
+  assert.equal(opcionesBloqueadas(cuestionario, { q12: ['sin-condiciones'] }, 'q12').size, 0);
+  for (const pregunta of cuestionario.preguntas) {
+    for (const opcion of pregunta.opciones) {
+      for (const [idOtra, ids] of Object.entries(opcion.incompatible ?? {})) {
+        const otra = cuestionario.preguntas.find(item => item.id === idOtra);
+        for (const id of ids) {
+          assert.ok(otra.opciones.find(item => item.id === id)?.incompatible?.[pregunta.id]?.includes(opcion.id), `${pregunta.id}/${opcion.id} y ${idOtra}/${id} deben bloquearse entre sí`);
+        }
+      }
+    }
+  }
 });

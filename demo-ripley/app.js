@@ -1,4 +1,4 @@
-import { recomendar } from './motor.js';
+import { recomendar, opcionesBloqueadas } from './motor.js';
 
 const view = document.querySelector('#view');
 const info = document.querySelector('#info');
@@ -20,6 +20,8 @@ const state = {
   result: null,
   demoCard: null,
   activationCode: '',
+  ratingSent: false,
+  rating: 0,
 };
 
 /* ---------- utilidades de plantilla ---------- */
@@ -79,7 +81,6 @@ function home() {
       <span class="float-badge float-badge--1">${icon('star')}<span>Puntos Go</span></span>
       <span class="float-badge float-badge--2">${icon('truck')}<span>Despacho</span></span>
       <span class="float-badge float-badge--3">${icon('calendar')}<span>Cuotas</span></span>
-      <p class="hero-caption">Tarjetas ilustrativas</p>
     </div>
   </section>`;
 }
@@ -103,6 +104,7 @@ function questionScreen() {
   const pregunta = cuestionario.preguntas[state.current];
   const multiple = (pregunta.maximo ?? 1) > 1;
   const chosen = state.answers[pregunta.id] ?? [];
+  const bloqueadas = opcionesBloqueadas(cuestionario, state.answers, pregunta.id);
   const last = state.current === cuestionario.preguntas.length - 1;
   const type = multiple ? 'checkbox' : 'radio';
   return `<section class="question-layout screen" aria-labelledby="screen-title">
@@ -114,12 +116,16 @@ function questionScreen() {
       <form id="question-form" autocomplete="off" novalidate>
         <fieldset aria-describedby="question-description" class="${multiple ? 'is-multiple' : ''}">
           <legend class="sr-only">${pregunta.titulo}</legend>
-          ${pregunta.opciones.map((opcion, index) => `
-            <label class="choice" ${fx('up', index + 2)}>
-              <input type="${type}" name="option" value="${opcion.id}"${chosen.includes(opcion.id) ? ' checked' : ''}>
-              <span class="choice-indicator" aria-hidden="true">${icon('check')}</span>
-              <span class="choice-text"><strong>${opcion.texto}</strong>${opcion.detalle ? `<small>${opcion.detalle}</small>` : ''}</span>
-            </label>`).join('')}
+          ${pregunta.opciones.map((opcion, index) => {
+            const bloqueo = bloqueadas.get(opcion.id);
+            const nota = bloqueo ? `No disponible porque en la pregunta ${cuestionario.preguntas.indexOf(bloqueo.pregunta) + 1} elegiste «${bloqueo.opcion.texto}».` : opcion.detalle;
+            return `
+            <label class="choice${bloqueo ? ' is-blocked' : ''}" ${fx('up', index + 2)}>
+              <input type="${type}" name="option" value="${opcion.id}"${chosen.includes(opcion.id) && !bloqueo ? ' checked' : ''}${bloqueo ? ' disabled' : ''}>
+              <span class="choice-indicator" aria-hidden="true">${icon(bloqueo ? 'lock' : 'check')}</span>
+              <span class="choice-text"><strong>${opcion.texto}</strong>${nota ? `<small>${nota}</small>` : ''}</span>
+            </label>`;
+          }).join('')}
         </fieldset>
         <p class="form-error" id="form-error" role="alert"></p>
         <div class="actions form-actions">
@@ -300,14 +306,45 @@ function comparison() {
   </section>`;
 }
 
+const ESTRELLAS = ['Muy mala', 'Mala', 'Regular', 'Buena', 'Excelente'];
+
+function ratingForm() {
+  return `<p class="demo-intro">Califica de 1 a 5 estrellas y cuéntanos qué te pareció.</p>
+    <form id="rating-form" class="rating-form" novalidate>
+      <fieldset class="stars" aria-describedby="rating-error">
+        <legend class="sr-only">Calificación de 1 a 5 estrellas</legend>
+        ${ESTRELLAS.map((label, index) => `<label class="star${index < state.rating ? ' on' : ''}" ${fx('pop', index)}>
+          <input type="radio" name="stars" value="${index + 1}"${state.rating === index + 1 ? ' checked' : ''}>
+          <svg class="star-icon" aria-hidden="true" focusable="false"><use href="#i-star-fill"/></svg>
+          <span class="sr-only">${index + 1} ${index === 0 ? 'estrella' : 'estrellas'}, ${label}</span></label>`).join('')}
+      </fieldset>
+      <p class="star-label" aria-hidden="true">${state.rating ? ESTRELLAS[state.rating - 1] : 'Elige una calificación'}</p>
+      <label class="comment">Tu comentario <small>(opcional)</small>
+        <textarea name="comment" rows="4" maxlength="300" placeholder="¿Qué te gustó o qué mejorarías?" aria-describedby="comment-count"></textarea>
+        <small id="comment-count" class="count">0 / 300</small>
+      </label>
+      <p id="rating-error" class="form-error" role="alert"></p>
+      <button type="submit" class="button primary">Enviar${icon('arrow')}</button>
+    </form>`;
+}
+
+function ratingThanks() {
+  return `<div class="sent" ${fx('pop')}>
+      <span class="sent-check" aria-hidden="true">${icon('check')}</span>
+      <p><strong>Calificación enviada con éxito.</strong></p>
+      <p class="demo-intro">Le diste ${state.rating} de 5 estrellas. Tu opinión nos ayuda a mejorar.</p>
+    </div>
+    <div class="actions">${button('Volver al inicio', 'finish', 'primary', 'arrow')}</div>`;
+}
+
 function demoScreen(step) {
   const tarjeta = card(state.demoCard);
-  const steps = ['request', 'activate', 'coupon'];
-  const stepper = `<ol class="stepper" aria-label="Pasos de la simulación">${['Registro', 'Activación', 'Cupón'].map((label, index) =>
+  const steps = ['request', 'activate', 'coupon', 'rating'];
+  const stepper = `<ol class="stepper" aria-label="Pasos para activar tu tarjeta">${['Registro', 'Activación', 'Cupón', 'Tu opinión'].map((label, index) =>
     `<li class="${index < steps.indexOf(step) ? 'done' : index === steps.indexOf(step) ? 'current' : ''}"${index === steps.indexOf(step) ? ' aria-current="step"' : ''}><span>${index < steps.indexOf(step) ? icon('check') : index + 1}</span>${label}</li>`).join('')}</ol>`;
-  const headings = { request: 'Completa tu registro', activate: 'Activa tu tarjeta', coupon: '¡Tarjeta activada!' };
+  const headings = { request: 'Completa tu registro', activate: 'Activa tu tarjeta', coupon: '¡Tarjeta activada!', rating: state.ratingSent ? '¡Gracias por tu opinión!' : '¿Cómo fue tu experiencia?' };
   const content = {
-    request: `<p class="demo-intro">Simulación académica. Los datos se validan en esta pestaña y se descartan al continuar.</p>
+    request: `<p class="demo-intro">Completa tus datos para activar tu ${tarjeta.nombre}.</p>
       <form id="demo-request-form" autocomplete="off" class="demo-form">
         <label>Nombres<input name="name" required minlength="2" maxlength="80" pattern="[\\p{L}\\p{M} .’'\\-]+" title="Escribe tus nombres usando letras"></label>
         <label>Apellidos<input name="surname" required minlength="2" maxlength="80" pattern="[\\p{L}\\p{M} .’'\\-]+" title="Escribe tus apellidos usando letras"></label>
@@ -328,17 +365,18 @@ function demoScreen(step) {
       <article class="coupon" ${fx('pop', 2)}>
         <p class="coupon-kicker">${icon('gift')}Cupón de bienvenida</p>
         <strong>RIPLEY-BIENVENIDA</strong>
-        <p>Cupón ilustrativo sin valor comercial.</p>
-        <svg class="coupon-barcode" viewBox="0 0 235 56" role="img" aria-label="Código de barras ilustrativo"><rect width="235" height="56" fill="#fff"/><path stroke="#130f19" stroke-width="2" d="M12 5v46m6-46v46m6-46v46m12-46v46m6-46v46m5-46v46m11-46v46m6-46v46m7-46v46m12-46v46m6-46v46m5-46v46m11-46v46m6-46v46m5-46v46m12-46v46m7-46v46m6-46v46m11-46v46m6-46v46m6-46v46m12-46v46m5-46v46m7-46v46m12-46v46m7-46v46m6-46v46"/><path stroke="#130f19" stroke-width="4" d="M29 5v46m23-46v46m25-46v46m22-46v46m23-46v46m25-46v46m24-46v46m24-46v46"/></svg>
+        <p>Tu beneficio por activar tu tarjeta.</p>
+        <svg class="coupon-barcode" viewBox="0 0 235 56" role="img" aria-label="Código de barras del cupón"><rect width="235" height="56" fill="#fff"/><path stroke="#130f19" stroke-width="2" d="M12 5v46m6-46v46m6-46v46m12-46v46m6-46v46m5-46v46m11-46v46m6-46v46m7-46v46m12-46v46m6-46v46m5-46v46m11-46v46m6-46v46m5-46v46m12-46v46m7-46v46m6-46v46m11-46v46m6-46v46m6-46v46m12-46v46m5-46v46m7-46v46m12-46v46m7-46v46m6-46v46"/><path stroke="#130f19" stroke-width="4" d="M29 5v46m23-46v46m25-46v46m22-46v46m23-46v46m25-46v46m24-46v46m24-46v46"/></svg>
       </article>
-      <div class="actions">${external('Solicitarla de verdad en Banco Ripley', tarjeta.enlace, 'button secondary')}</div>`,
+      <div class="actions">${button('Calificar mi experiencia', 'rate', 'primary', 'arrow')}</div>`,
+    rating: state.ratingSent ? ratingThanks() : ratingForm(),
   };
   return `<section class="demo screen" aria-labelledby="screen-title">
     ${stepper}
     <div class="demo-grid">
-      <div class="demo-card">${cardArt(state.demoCard, step === 'coupon' ? 'lit' : '')}<p><strong>${tarjeta.nombre}</strong></p><p class="result-note">Simulación académica sin conexión con Banco Ripley.</p></div>
+      <div class="demo-card">${cardArt(state.demoCard, step === 'coupon' ? 'lit' : step === 'rating' ? 'on' : '')}<p><strong>${tarjeta.nombre}</strong></p></div>
       <div class="demo-body"><h1 id="screen-title" tabindex="-1">${headings[step]}</h1>${content[step]}
-      ${button(`${icon('back')}Volver a mi resultado`, 'demo-back', 'quiet back-link')}</div>
+      ${step === 'rating' ? '' : button(`${icon('back')}Volver a mi resultado`, 'demo-back', 'quiet back-link')}</div>
     </div>
   </section>`;
 }
@@ -353,7 +391,8 @@ function loadError() {
 
 const screens = {
   home, question: questionScreen, analyzing, result: resultScreen, compare: comparison,
-  request: () => demoScreen('request'), activate: () => demoScreen('activate'), coupon: () => demoScreen('coupon'), error: loadError,
+  request: () => demoScreen('request'), activate: () => demoScreen('activate'), coupon: () => demoScreen('coupon'),
+  rating: () => demoScreen('rating'), error: loadError,
 };
 
 function applyMotion() {
@@ -464,6 +503,8 @@ function saveCurrent(form) {
 function beginDemo(id) {
   if (!state.result || !state.result.ranking.some(entry => entry.id === id)) return;
   state.demoCard = id;
+  state.rating = 0;
+  state.ratingSent = false;
   state.activationCode = '';
   render('request', { transition: 'wipe' });
 }
@@ -491,12 +532,16 @@ const actions = {
   },
   reset() {
     state.answers = {};
+    state.rating = 0;
+    state.ratingSent = false;
     state.result = null;
     state.current = 0;
     render('home', { direction: 'back' });
   },
   activate(control) { beginDemo(control.dataset.card); },
   'demo-back'() { render('result', { direction: 'back' }); },
+  rate() { state.ratingSent = false; render('rating'); },
+  finish() { actions.reset(); },
   reload() { window.location.reload(); },
   help() { showInfo('help'); },
   privacy() { showInfo('privacy'); },
@@ -508,9 +553,9 @@ function showInfo(kind) {
   info.querySelector('#info-title').textContent = privacy ? 'Tus respuestas, en esta pestaña' : '¿Cómo funciona?';
   info.querySelector('#info-content').innerHTML = privacy
     ? `<p>Las respuestas se procesan dentro de esta pestaña y se borran al cerrar o recargar la página. No se envían a ningún servidor.</p>
-       <p>Los datos de la simulación de registro se validan aquí y se descartan al continuar. Al abrir un canal de Banco Ripley empieza un recorrido independiente.</p>`
+       <p>Los datos del registro se validan aquí y se descartan al continuar. Tu calificación y tu comentario se quedan en esta pestaña.</p>`
     : `<p>Cada respuesta suma puntos a las tres tarjetas. La que obtiene más afinidad, con suficiente ventaja, es tu recomendación. Puedes ver el detalle en tu resultado.</p>
-       <p>«Todavía no sé» no suma ni resta. Después de recibir la recomendación puedes simular la activación.</p>
+       <p>«Todavía no sé» no suma ni resta. Después de recibir la recomendación puedes activar tu tarjeta.</p>
        <p>Para dudas sobre requisitos o atención preferente, visita los ${external('canales oficiales de atención', 'contacto')}.</p>`;
   info.showModal();
 }
@@ -532,7 +577,19 @@ let pointerChoice = false;
 let advanceTimer = 0;
 view.addEventListener('pointerup', event => { if (event.target.closest('.choice')) pointerChoice = true; });
 
+view.addEventListener('input', event => {
+  if (event.target.name !== 'comment') return;
+  view.querySelector('#comment-count').textContent = `${event.target.value.length} / 300`;
+});
+
 view.addEventListener('change', event => {
+  if (event.target.name === 'stars') {
+    state.rating = Number(event.target.value);
+    view.querySelectorAll('.star').forEach((star, index) => star.classList.toggle('on', index < state.rating));
+    view.querySelector('.star-label').textContent = ESTRELLAS[state.rating - 1];
+    view.querySelector('#rating-error').textContent = '';
+    return;
+  }
   if (event.target.name !== 'option') return;
   const form = event.target.form;
   const pregunta = cuestionario.preguntas[state.current];
@@ -573,6 +630,20 @@ view.addEventListener('submit', event => {
     form.reset();
     state.activationCode = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
     render('activate');
+    return;
+  }
+  if (form.id === 'rating-form') {
+    const stars = Number(new FormData(form).get('stars'));
+    if (!stars) {
+      form.querySelector('#rating-error').textContent = 'Elige de 1 a 5 estrellas para enviar tu calificación.';
+      form.querySelector('input[name=stars]').focus();
+      return;
+    }
+    state.rating = stars;
+    form.reset();
+    state.ratingSent = true;
+    render('rating', { transition: 'fade' });
+    announce('Calificación enviada con éxito');
     return;
   }
   if (form.id === 'activation-form') {

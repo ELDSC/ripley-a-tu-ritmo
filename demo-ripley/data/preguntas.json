@@ -120,7 +120,7 @@
       "opciones": [
         { "id": "en-linea", "texto": "Desde el celular o la computadora", "detalle": "", "puntos": [0, 9, 9], "motivo": "Prefieres solicitarla en línea" },
         { "id": "agencia", "texto": "En una agencia, con un asesor", "detalle": "", "puntos": [10, 4, 4], "motivo": "Prefieres solicitarla en una agencia" },
-        { "id": "solo-en-linea", "texto": "Solo en línea, nunca en agencia", "detalle": "Descarta las tarjetas que solo se piden en agencia.", "puntos": [0, 10, 8], "excluye": ["basic"], "filtro": "Solo en línea", "motivo": "Solo la solicitarías en línea" }
+        { "id": "solo-en-linea", "texto": "Solo en línea, nunca en agencia", "detalle": "Descarta las tarjetas que solo se piden en agencia.", "puntos": [0, 10, 8], "excluye": ["basic"], "filtro": "Solo en línea", "incompatible": { "q12": ["sin-condiciones"] }, "motivo": "Solo la solicitarías en línea" }
       ]
     },
     {
@@ -128,7 +128,7 @@
       "titulo": "¿Qué piensas de cumplir condiciones para no pagar membresía?",
       "descripcion": "Algunas tarjetas exoneran la membresía si cumples ciertas condiciones.",
       "opciones": [
-        { "id": "sin-condiciones", "texto": "No quiero condiciones de ningún tipo", "detalle": "Descarta las tarjetas con membresía.", "puntos": [15, 0, 0], "excluye": ["mastercard", "premium"], "filtro": "Sin membresía ni condiciones", "motivo": "No quieres cumplir condiciones de membresía" },
+        { "id": "sin-condiciones", "texto": "No quiero condiciones de ningún tipo", "detalle": "Descarta las tarjetas con membresía.", "puntos": [15, 0, 0], "excluye": ["mastercard", "premium"], "filtro": "Sin membresía ni condiciones", "incompatible": { "q11": ["solo-en-linea"] }, "motivo": "No quieres cumplir condiciones de membresía" },
         { "id": "consumo-minimo", "texto": "Puedo cumplir un consumo mínimo", "detalle": "", "puntos": [0, 10, 6], "motivo": "Puedes cumplir un consumo mínimo para exonerar la membresía" },
         { "id": "pagaria", "texto": "Pagaría membresía si los beneficios lo valen", "detalle": "", "puntos": [0, 4, 10], "motivo": "Pagarías membresía a cambio de más beneficios" }
       ]

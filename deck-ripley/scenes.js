@@ -94,7 +94,7 @@ const scenes = [
       ['qr','Descubrir','Señalética en un punto visible. El cliente inicia la interacción.'],
       ['form','Orientarse','15 preguntas que suman puntos a Basic, Mastercard y Premium según su uso y sus condiciones.'],
       ['cards','Recibir una recomendación','La tarjeta con mayor afinidad, sus motivos, costos, requisitos y canal oficial.'],
-      ['route','Activar','Solo después de la recomendación, la persona puede simular el registro y la activación con un código.']
+      ['route','Activar','Solo después de la recomendación, la persona completa el registro y activa la tarjeta con un código.']
     ], 'sequence four')}<p class="source-note">Ayuda en tienda a pedido. La evaluación crediticia corresponde a Banco Ripley.</p>`,
   },
   {
@@ -123,7 +123,7 @@ const scenes = [
       ['form','Explora a su ritmo','Responde 15 preguntas cortas o compara las tres tarjetas directamente.'],
       ['cards','Compara condiciones','Revisa costos, requisitos y los canales de atención.'],
       ['speech','Pide ayuda si quiere','Solicita apoyo para entender una condición. Conserva el control de su pantalla.'],
-      ['route','Decide cómo seguir','Recibe su tarjeta recomendada y, si quiere, simula el registro y la activación.']
+      ['route','Decide cómo seguir','Recibe su tarjeta recomendada y, si quiere, completa el registro, la activación y califica la experiencia.']
     ], 'sequence six'),
   },
   {
