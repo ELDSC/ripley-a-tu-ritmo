@@ -32,6 +32,30 @@ export function normalizarRespuestas(cuestionario, respuestas) {
   return limpias;
 }
 
+/**
+ * Opciones de `idPregunta` que no se pueden elegir porque chocan con otra respuesta.
+ * Devuelve un Map idOpcion -> { pregunta, opcion } con la respuesta que la bloquea.
+ */
+export function opcionesBloqueadas(cuestionario, respuestas, idPregunta) {
+  const bloqueadas = new Map();
+  const pregunta = cuestionario.preguntas.find(item => item.id === idPregunta);
+  for (const otra of cuestionario.preguntas) {
+    if (otra.id === idPregunta) continue;
+    for (const idElegida of respuestas[otra.id] ?? []) {
+      const elegida = otra.opciones.find(opcion => opcion.id === idElegida);
+      for (const id of elegida?.incompatible?.[idPregunta] ?? []) bloqueadas.set(id, { pregunta: otra, opcion: elegida });
+    }
+  }
+  for (const opcion of pregunta.opciones) {
+    for (const [idOtra, ids] of Object.entries(opcion.incompatible ?? {})) {
+      const otra = cuestionario.preguntas.find(item => item.id === idOtra);
+      const elegida = (respuestas[idOtra] ?? []).find(id => ids.includes(id));
+      if (elegida) bloqueadas.set(opcion.id, { pregunta: otra, opcion: otra.opciones.find(item => item.id === elegida) });
+    }
+  }
+  return bloqueadas;
+}
+
 /** Puntos de una respuesta para la tarjeta en la posición `indice` (promedio si hay varias opciones). */
 function puntosDeRespuesta(opciones, indice) {
   return opciones.reduce((suma, opcion) => suma + opcion.puntos[indice], 0) / opciones.length;
