@@ -154,6 +154,13 @@ blockquote cite { display: block; font: normal 17px var(--body); margin-top: 22p
 .wireframes { display: grid; grid-template-columns: repeat(4,1fr); justify-items: center; gap: 20px; }
 .wire-reference { margin: 0 auto; text-align: center; }
 .wire-reference img { display: block; width: min(100%, 820px); max-height: 435px; object-fit: contain; margin: auto; }
+.story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 212px)); justify-content: center; gap: 8px 22px; margin: 12px auto 0; }
+.story-panel { margin: 0; }
+.story-panel img { display: block; width: 100%; height: auto; aspect-ratio: 420 / 421; border-radius: 14px; box-shadow: 0 10px 24px rgb(57 10 76 / .16); background: #f1e6f5; transition: transform .25s ease, box-shadow .25s ease; }
+.story-panel:hover img { transform: translateY(-4px) scale(1.02); box-shadow: 0 16px 30px rgb(57 10 76 / .24); }
+.story-panel figcaption { display: flex; align-items: center; gap: 8px; white-space: nowrap; margin-top: 6px; font-size: 16px; font-weight: 700; }
+.story-panel figcaption span { color: var(--local-accent); font-size: 13px; letter-spacing: .08em; }
+.story-note { color: var(--muted); font-size: 14px; margin: 6px 0 0; text-align: center; }
 .wire-reference figcaption { margin-top: 10px; color: var(--muted); font-size: 16px; }
 .wire-captures img { width:100%; height:435px; object-fit:contain; background:#eee; border:1px solid #333; border-radius:5px; }
 .empathy-wheel article, .empathy-outcomes article { isolation:isolate; position:relative; padding:15px 12px 8px; }
@@ -232,6 +239,8 @@ dialog::backdrop { background: #110917c9; }
 #app-host iframe { border: 0; border-radius: 5px; display: block; width: 100%; height: min(74dvh, 860px); background: #f8f4f8; }
 
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+  .story-panel figcaption { font-size: 14px; white-space: normal; }
   html { scroll-padding-block: 57px; }
   .topbar, .controls { min-height: 57px; }
   .topbar { position: sticky; top: 0; z-index: 2; }

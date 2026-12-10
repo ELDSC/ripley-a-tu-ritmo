@@ -33,6 +33,10 @@ const empathySection = (title, notes, area = '') => `<article class="${area}"><h
 const row = (items, className = 'columns') => `<div class="${className}">${items.map(([title, body]) => article(title, body)).join('')}</div>`;
 const cards = (items, className = 'sequence') => `<ol class="${className}">${items.map(([glyph, title, body], index) => `
   <li><div class="sequence-art">${className === 'sequence six' ? panelArt(glyph) : icon(glyph)}<span>${String(index + 1).padStart(2, '0')}</span></div><h3>${title}</h3><p>${body}</p></li>`).join('')}</ol>`;
+const storyGrid = items => `<div class="story-grid">${items.map(([title, alt], index) => {
+  const n = index + 1;
+  return `<figure class="story-panel"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/storyboard/vineta-${n}.webp"><img src="assets/storyboard/vineta-${n}.gif" alt="${alt}" width="420" height="421" decoding="async"></picture><figcaption><span>${String(n).padStart(2, '0')}</span>${title}</figcaption></figure>`;
+}).join('')}</div><p class="story-note">Ilustración del recorrido propuesto, animada por viñeta. El QR es ilustrativo.</p>`;
 const link = (url, label) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}&nbsp;↗</a>`;
 const productPage = 'https://www.bancoripley.com.pe/tarjetas/tarjetas.html';
 const bankPage = 'https://tarjetas.bancoripley.com.pe/';
@@ -137,8 +141,15 @@ const scenes = [
   },
   {
     id: 'storyboard-ilustrado', section: 'Diseño del servicio', title: 'Del abordaje a una elección privada', tone: 'paper',
-    lead: 'Storyboard ilustrado de la oferta en tienda, la exposición de datos y la alternativa desde el celular.',
-    body: `<figure class="wire-reference"><img src="assets/storyboard-ilustrado.png" alt="Seis viñetas: la promotora interrumpe al cliente, le pide datos ante otras personas, el cliente descubre un QR, responde en privado, compara dos tarjetas y decide si continúa con el banco"><figcaption>Ilustración del recorrido propuesto. El QR es ilustrativo.</figcaption></figure>`,
+    lead: 'De la oferta en tienda y la exposición de datos a la alternativa desde el celular.',
+    body: storyGrid([
+      ['Abordaje', 'La oferta interrumpe: la promotora aborda a Diego con una tarjeta mientras él compra.'],
+      ['Exposición', 'Pide datos en público: Diego duda mientras otras personas miran la hoja de registro.'],
+      ['Descubre el QR', 'Diego escanea el QR de un cartel con su celular y la cámara lo reconoce.'],
+      ['Responde en privado', 'Diego marca opciones de respuesta en su celular, una a la vez.'],
+      ['Compara', 'Diego compara dos tarjetas resaltadas en su celular y piensa en pedir ayuda.'],
+      ['Decide', 'Diego toca el botón para continuar con el banco y aparece una confirmación.'],
+    ]),
   },
   {
     id: 'speech', section: 'Diseño del servicio', title: 'Primer contacto en tienda', tone: 'purple',
