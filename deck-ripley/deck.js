@@ -25,6 +25,36 @@ outline.innerHTML = scenes.map((scene, index) => `
   <a href="#${scene.id}" data-goto="${scene.id}"><span aria-hidden="true">${number(index)}</span>${scene.title}</a>`).join('');
 
 const slides = Array.from(stage.children);
+
+/* Coreografía de entrada: cada bloque recibe un efecto (data-fx) y un retraso escalonado (--d). */
+const ATOMIC = new Set(['ARTICLE', 'FIGURE', 'LI', 'BLOCKQUOTE', 'P', 'H1', 'H2', 'H3', 'A', 'BUTTON', 'IMG', 'TABLE', 'SECTION']);
+const KEEP_WHOLE = '.hero-art, .sequence-art, .canvas-figure, .empathy-center, .data-callout, .demo-visual, .try-phone, .qr-stage, .confetti, .precedent, .closing';
+function effectFor(element) {
+  if (element.matches('figure, img, .demo-visual, .try-phone')) return 'zoom';
+  if (element.matches('blockquote, .closing')) return 'blur';
+  if (element.matches('.rows > article, .try-steps > li')) return 'left';
+  if (element.matches('.business-canvas > article, .empathy-wheel > article, .empathy-outcomes > article, .empathy-center, .qr-stage')) return 'pop';
+  return 'up';
+}
+function collect(element, depth, items) {
+  for (const child of element.children) {
+    if (child.matches('.confetti, .hero-art')) continue;
+    const wrapper = !ATOMIC.has(child.tagName) && !child.matches(KEEP_WHOLE) && child.children.length > 1 && depth < 3;
+    if (wrapper) collect(child, depth + 1, items);
+    else items.push(child);
+  }
+}
+for (const scene of slides) {
+  const items = [];
+  const head = scene.querySelector('.scene-head, .hero-copy');
+  if (head) items.push(...head.children);
+  const body = scene.querySelector('.scene-body');
+  if (body) collect(body, 0, items);
+  items.forEach((element, index) => {
+    element.dataset.fx = effectFor(element);
+    element.style.setProperty('--d', `${Math.min(1500, 80 + index * 75)}ms`);
+  });
+}
 let current = -1;
 let destination = -1;
 let queued;

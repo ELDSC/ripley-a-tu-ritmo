@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#130f19">
   <title>Ripley a tu ritmo · Josué Sarango</title>
+  <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="deck-motion.css">
   <script src="scenes.js" defer></script>
   <script src="deck.js" defer></script>
 </head>
@@ -21,7 +23,7 @@
     <div class="frame"><div class="stage" id="stage"></div></div>
   </main>
   <footer class="controls" aria-label="Navegación de diapositivas">
-    <span class="keys" aria-hidden="true">Usa ← y → para navegar</span>
+    <span class="keys" aria-hidden="true">← → navegar · R repetir · F pantalla completa</span>
     <span class="location" id="location" aria-live="polite"></span>
     <div class="step-controls">
       <button id="previous" type="button" aria-label="Diapositiva anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
