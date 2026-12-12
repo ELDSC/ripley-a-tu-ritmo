@@ -332,3 +332,17 @@ dialog::backdrop { background: #110917c9; }
   .scene:last-child { break-after: auto; }
   .scene *, .scene.enter * { animation: none !important; }
 }
+
+/* Esferas de sostenibilidad */
+.spheres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
+.sphere { min-width: 0; display: flex; flex-direction: column; padding: 18px 20px 16px; border: 1px solid var(--line); border-radius: 9px; background: #fffaff; }
+.sphere header { display: flex; gap: 13px; align-items: center; }
+.sphere header svg { flex: none; width: 42px; height: 42px; fill: none; stroke: #77258d; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sphere h3 { margin: 0; font-size: 27px; }
+.sphere .sphere-dimension { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+.sphere ul { margin: 14px 0 0; padding-left: 19px; font-size: 18px; line-height: 1.32; }
+.sphere li + li { margin-top: 6px; }
+.sphere .sphere-indicator { margin: auto 0 0; padding-top: 14px; font-size: 16px; }
+.sphere .sphere-indicator strong { display: block; color: #77258d; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.sphere .sphere-goals { margin: 10px 0 0; padding-top: 9px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--muted); }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) { .spheres { grid-template-columns: 1fr; gap: 14px; } .sphere ul { font-size: 16px; } }

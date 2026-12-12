@@ -14,6 +14,8 @@ const iconPaths = {
   calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
   sparkle: '<path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z"/>',
   scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3M4 12h16"/>',
+  leaf: '<path d="M5 20c0-9 5-15 15-15 0 10-6 15-15 15Z"/><path d="m5 20 9-9"/>',
+  growth: '<path d="M4 20h16M7 16v-3m5 3V9m5 7V6"/>',
   phone: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>'
 };
 const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${iconPaths[name].replace(/<(path|circle|rect)/g, '<$1 pathLength="1"')}</svg>`;
@@ -57,6 +59,10 @@ const referenceVideo = 'https://es.linkedin.com/posts/danielportugalr_spark-apac
 const referenceRepo = 'https://github.com/DanielEdu/daniel-datashow/blob/main/public/slides/databricks-para-todos/DESIGN.md';
 const falabella = 'https://www.bancofalabella.pe/requisitos-para-sacar-tarjeta-de-credito';
 const financieraOh = 'https://web.financieraoh.com.pe/';
+const sdg = 'https://www.un.org/sustainabledevelopment/es/objetivos-de-desarrollo-sostenible/';
+const sphere = ([glyph, name, dimension, actions, indicator, goals]) => `<article class="sphere sphere--${glyph}"><header>${icon(glyph)}<div><h3>${name}</h3><p class="sphere-dimension">${dimension}</p></div></header>
+  <ul>${actions.map(action => `<li>${action}</li>`).join('')}</ul>
+  <p class="sphere-indicator"><strong>Indicador</strong>${indicator}</p><p class="sphere-goals">${goals}</p></article>`;
 const wireScreens = (items) => `<div class="wireframes wire-captures">${items.map(([id, label]) => `<figure><img src="assets/wire-${id}.png" alt="Wireframe en blanco y negro: ${label}"><figcaption>${label}</figcaption></figure>`).join('')}</div>`;
 const canvas = [
   ['partners', 'Socios clave', 'Banco Ripley, Tiendas Ripley y Mastercard. Participantes y especialistas en accesibilidad para validar el servicio.'],
@@ -188,12 +194,22 @@ const scenes = [
   },
   {
     id: 'sostenibilidad', section: 'Modelo de negocio', title: 'Sostenibilidad en Ripley', tone: 'paper',
-    lead: 'En 2025, Ripley Corp. actualizó su Estrategia de Creación de Valor Sostenible.',
+    lead: 'En 2025, Ripley Corp. actualizó su Estrategia de Creación de Valor Sostenible, con cuatro dimensiones de bienestar: personas, comunidades y proveedores, negocio y ambiente.',
     body: `<div class="evidence sustainability-evidence">
       <article><img src="assets/sostenibilidad-energia.webp" alt="Un técnico revisa el consumo de energía en una tienda con iluminación LED"><h3>Eficiencia energética</h3><p>Ripley Perú reportó una reducción del 13 % en su consumo de energía en 2025 frente a 2024.</p><p>${link(peruEnergy,'Reporte de Ripley Perú')}</p></article>
       <article><img src="assets/sostenibilidad-atencion.webp" alt="Una asesora atiende a una persona usuaria de silla de ruedas en un mostrador accesible"><h3>Atención inclusiva</h3><p>Ripley Corp. lanzó un manual de atención inclusiva y preferencial para tiendas y centros de servicio en Chile y Perú en 2025.</p><p>${link(report2025 + '#page=12','Resultados 2025, p. 12')}</p></article>
       <article><img src="assets/sostenibilidad-proveedores.webp" alt="Un equipo revisa prendas y documentación en un taller textil"><h3>Abastecimiento responsable</h3><p>Ripley Corp. reportó auditorías de sostenibilidad a los proveedores activos de marca propia gestionados por su oficina de Hong Kong.</p><p>${link(report2025 + '#page=13','Resultados 2025, p. 13')}</p></article></div>
       <p class="source-note">Imágenes ilustrativas generadas para esta presentación. ${link(sustainability,'Estrategia de Sostenibilidad de Ripley Corp.')}</p>`,
+  },
+  {
+    id: 'esferas', section: 'Modelo de negocio', title: 'Tres esferas de sostenibilidad', tone: 'paper',
+    lead: 'Cómo aporta el proyecto en lo ambiental, lo social y lo económico, con la dimensión de Ripley y un indicador por esfera.',
+    body: `<div class="spheres">${[
+      ['leaf', 'Ambiental', 'Bienestar ambiental', ['Un cartel con QR reemplaza volantes y hojas de registro impresas.', 'Comparación, registro y cupón en el celular, sin papel.', 'Sitio estático y liviano: sin servidor ni base de datos.'], 'Volantes y hojas de registro evitados por tienda al mes.', 'ODS 12 · meta 12.5'],
+      ['person', 'Social', 'Bienestar de las personas y de las comunidades', ['La persona decide cuándo empezar, sin presión comercial.', 'No dicta datos en público y sus respuestas no salen del celular.', 'Costos y requisitos visibles antes de solicitar: crédito informado.', 'URL además del QR, teclado y ayuda a pedido.'], 'Calificación de la experiencia y pedidos de ayuda atendidos.', 'ODS 8 · meta 8.10 · ODS 10 · meta 10.2'],
+      ['growth', 'Económica', 'Bienestar del negocio', ['La recomendación parte del uso real: busca tarjetas que se usen y se mantengan.', 'El personal pasa de abordar a asistir a quien lo pide.', 'Bajo costo: un cartel y una web que se actualiza editando un catálogo.'], 'Recomendaciones que terminan en registro y tarjetas activadas.', 'ODS 8 · trabajo decente y crecimiento']
+    ].map(sphere).join('')}</div>
+      <p class="source-note">Esferas: ambiental, social y económica. ${link(sustainability,'Estrategia de Ripley Corp.')} · ${link(sdg,'Objetivos de Desarrollo Sostenible, ONU')}</p>`,
   },
   {
     id: 'canvas', section: 'Modelo de negocio', title: 'Business Model Canvas', tone: 'paper',
@@ -242,6 +258,7 @@ const scenes = [
     body: `<div class="bibliography"><section><h3>Proyecto y producto</h3><ul>
       <li>Material de referencia. <cite>Diseño de Productos y Servicios: proyecto Ripley</cite>. Avance de 60 páginas.</li>
       <li>Banco Ripley. ${link(productPage,'Catálogo y condiciones de tarjetas')} y ${link(bankPage,'solicitud en línea')}.</li>
+      <li>Sostenibilidad. ${link(sustainability,'Ripley Corp., Estrategia de Sostenibilidad')}, ${link(report2025,'resultados 2025')} y ${link(sdg,'ONU, Objetivos de Desarrollo Sostenible')}.</li>
       <li>Inclusión. ${link(currentInclusion,'Banco Ripley Perú, memoria 2025')}, ${link(inclusionPage,'Ripley Corp., memoria 2022')} y ${link(preferredService,'directiva de atención preferente')}.</li></ul></section>
       <section><h3>Método, acceso y presentación</h3><ul>
       <li>Strategyzer. ${link(bmc,'Business Model Canvas')} y ${link(vpc,'Value Proposition Canvas')}.</li>
